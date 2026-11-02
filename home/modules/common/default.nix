@@ -55,6 +55,7 @@
         zotero
         # write math with tablet
         xournalpp
+        nextcloud-client # to add on path
 
         # tui applications
         bluetuith
