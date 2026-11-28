@@ -108,11 +108,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1791597935,
-        "narHash": "sha256-2AXrP8/K5UpyU+Z3809ajggURrIS2wsCdw0VPxcWfp8=",
+        "lastModified": 1795823493,
+        "narHash": "sha256-dA1oBrwZX8QKokFUcX49S/cSs0deVvCxoW8wzMf/3x8=",
         "owner": "Antoinemarteau",
         "repo": "scientific-fhs",
-        "rev": "23a5cea5304c22e52da5a4043be69e64b4a54e4a",
+        "rev": "1703bfc5bac6a93843c2a6f159c89e8766cd0664",
         "type": "github"
       },
       "original": {

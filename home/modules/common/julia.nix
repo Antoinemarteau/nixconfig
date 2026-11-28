@@ -5,12 +5,12 @@
       enable = true;
       juliaVersions = [
         {
-          version = "1.13.0";
+          version = "1.13.4";
           default = true;
         }
-    (lib.mkIf ( builtins.elem config.home.sessionVariables.HOSTNAME ["monash" "framework"] ) { version = "1.12.6"; })
+    (lib.mkIf ( builtins.elem config.home.sessionVariables.HOSTNAME ["monash" "framework"] ) { version = "1.12.7"; })
     (lib.mkIf ( builtins.elem config.home.sessionVariables.HOSTNAME ["monash" "framework"] ) { version = "1.11.5"; })
-    (lib.mkIf ( builtins.elem config.home.sessionVariables.HOSTNAME ["monash" "framework"] ) { version = "1.10.12";})
+    (lib.mkIf ( builtins.elem config.home.sessionVariables.HOSTNAME ["monash" "framework"] ) { version = "1.10.14";})
     #(lib.mkIf ( builtins.elem config.home.sessionVariables.HOSTNAME ["monash"] ) { version = "1.9.4"; })
     #(lib.mkIf ( builtins.elem config.home.sessionVariables.HOSTNAME ["monash"] ) { version = "1.8.3"; })
       ];
@@ -73,7 +73,7 @@
                             #if isnothing(var"#Pkg".App.status( var"#Pkg".PackageSpec("JETLS")))
                             ## This either installs or updates JETLS
                             redirect_stderr(devnull) do # makes it silent
-                              var"#Pkg".Apps.add(; url="https://github.com/aviatesk/JETLS.jl", rev="2026-02-27")
+                              var"#Pkg".Apps.add(; url="https://github.com/aviatesk/JETLS.jl", rev="release")
                             end
                             #end
 
