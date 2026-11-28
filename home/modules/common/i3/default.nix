@@ -161,7 +161,6 @@
                 { command = "nm-applet"; }
                 { command = "signal-desktop"; }
                 { command = "firefox"; }
-                { command = "nextcloud"; }
               (lib.mkIf ( config.home.sessionVariables.HOSTNAME == "monash" )
                 { command = "zotero"; }
               )
