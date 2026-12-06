@@ -46,6 +46,7 @@
 
     fonts.packages = with pkgs; [
       nerd-fonts.dejavu-sans-mono
+      google-fonts
       newcomputermodern
     ];
     fonts.fontDir.enable = true;
