@@ -106,8 +106,11 @@
         pattern = "VimtexEventInitPost";
         #command = "TSDisable highlight | call vimtex#compiler#compile()";
         callback.__raw = ''function()
-                            local vimtex = vim.api.nvim_buf_get_var(0, "vimtex")
-                            if vimtex.compiler.status and vimtex.compiler.status < 1 then
+                            -- vimtex also initializes on .bib files: only auto-compile .tex buffers
+                            if vim.bo.filetype ~= "tex" then return end
+                            local vimtex = vim.b.vimtex
+                            if vimtex and vimtex.compiler and vimtex.compiler.status
+                               and vimtex.compiler.status < 1 then
                               vim.cmd "VimtexCompile"
                             end
                           end'';
