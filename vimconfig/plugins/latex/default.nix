@@ -10,7 +10,10 @@
 
        # LanguageServer
        lsp.servers.texlab.enable  = true;
-       lsp.servers.ltex.enable    = true;
+       lsp.servers.ltex = {
+            enable = true;
+            package = null;
+       };
    };
 
    filetype.extension = {

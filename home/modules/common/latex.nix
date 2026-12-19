@@ -1,7 +1,7 @@
 { pkgs, config, ... }:
 {
     home.packages = with pkgs; [
-        texlive.combined.scheme-full
+        texliveFull
         inkscape # for svg support
         liberation-sans-narrow # for phd thesis frontpage
         python312Packages.pygments # for minted latex package, for Documenter.jl latex export

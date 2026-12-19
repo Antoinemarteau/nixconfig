@@ -4,13 +4,14 @@
 
     nixpkgs.config.permittedInsecurePackages = [
       "zotero-6.0.27"
+      "firefox-esr-140-bin-unwrapped-140.17.0esr" # for Zotero ...
     ];
 
 
     nix = {
 
         settings = {
-            experimental-features = "nix-command flakes";
+            experimental-features = [ "nix-command" "flakes" ];
 
             # The timeout (in seconds) for establishing connections in the binary cache substituter.
             # It corresponds to curl’s –connect-timeout option. A value of 0 means no limit.

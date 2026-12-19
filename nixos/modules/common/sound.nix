@@ -18,13 +18,11 @@
         enable = true;
 
         pulse.enable = true;
-        jack.enable = true;
+        #jack.enable = true; # use pw-jack <app> instead if needed
 
         alsa = {
             enable = true;
             support32Bit = true;
         };
     };
-
-    nixpkgs.config.pulseaudio = true;
 }

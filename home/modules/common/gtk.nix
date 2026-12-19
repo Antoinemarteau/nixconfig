@@ -1,6 +1,7 @@
 { pkgs, config, ... }:
 {
     home.pointerCursor = {
+        enable = true;
         name = "Numix-Cursor-Light";
         package = pkgs.numix-cursor-theme;
     };

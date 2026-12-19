@@ -31,7 +31,7 @@
         # essentials and basics
         redshift
         udiskie
-        jmtpfs # mount android phone
+        # jmtpfs # mount android phone # unmaintained
 
         # file readers
         pcmanfm

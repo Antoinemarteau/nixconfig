@@ -8,7 +8,6 @@
         [ # Include the results of the hardware scan.
             ./autofs.nix
             ./bluetooth.nix
-            ./firefox.nix
             ./keyboard
             ./neovim.nix
             ./nix.nix
