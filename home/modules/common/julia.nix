@@ -82,19 +82,26 @@
                             #end
 
                             # LanguageServer.jl
-                            # it should be installed in special folder for neovim
-                            mkpath(joinpath(first(DEPOT_PATH), "environments", "nvim-lspconfig"))
-                            var"#Pkg".activate(joinpath(first(DEPOT_PATH), "environments", "nvim-lspconfig"))
-                            if isnothing(Base.find_package("LanguageServer"))
-                                var"#Pkg".add("LanguageServer")
+                            # installed in a special environment for neovim (nvim-lspconfig's julials),
+                            # this either installs or updates LanguageServer and its companions
+                            lsenv = joinpath(first(DEPOT_PATH), "environments", "nvim-lspconfig")
+                            mkpath(lsenv)
+                            try # don't break startup if the update fails (network, registry, ...)
+                              redirect_stderr(devnull) do # makes it silent
+                                var"#Pkg".activate(lsenv)
+                                # check the deps of this environment only (find_package searches the whole LOAD_PATH)
+                                deps = keys(var"#Pkg".project().dependencies)
+                                missing_pkgs = filter(p -> p ∉ deps, ["LanguageServer", "SymbolServer", "StaticLint"])
+                                isempty(missing_pkgs) || var"#Pkg".add(missing_pkgs)
+                                var"#Pkg".update()
+                              end
+                            catch e
+                              @warn "LanguageServer.jl install/update failed" exception=e
+                            finally
+                              redirect_stderr(devnull) do
+                                var"#Pkg".activate()
+                              end
                             end
-                            if isnothing(Base.find_package("SymbolServer"))
-                                var"#Pkg".add("SymbolServer")
-                            end
-                            if isnothing(Base.find_package("StaticLint"))
-                                var"#Pkg".add("StaticLint")
-                            end
-                            var"#Pkg".activate()
                         end
 
                         using Revise

@@ -14,12 +14,12 @@
   # in home/module/common/julia.nix
   lsp.servers = {
       jetls = {
-          enable = false;
+          enable = true;
           package = null;
           config = {
               cmd = [ "nix_ld_jetls" "serve" ];
               filetypes = [ "julia" ];
-              root_markers = [ "Project.toml" ];
+              root_markers = [ [ "Project.toml" "JuliaProject.toml" ] ".git" ];
           };
       };
   };
