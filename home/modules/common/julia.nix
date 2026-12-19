@@ -72,8 +72,12 @@
                             # JETLS.jl
                             #if isnothing(var"#Pkg".App.status( var"#Pkg".PackageSpec("JETLS")))
                             ## This either installs or updates JETLS
-                            redirect_stderr(devnull) do # makes it silent
-                              var"#Pkg".Apps.add(; url="https://github.com/aviatesk/JETLS.jl", rev="release")
+                            try # don't break startup if the update fails (network, git cache, ...)
+                              redirect_stderr(devnull) do # makes it silent
+                                var"#Pkg".Apps.add(; url="https://github.com/aviatesk/JETLS.jl", rev="release")
+                              end
+                            catch e
+                              @warn "JETLS install/update failed (try `rm -rf ~/.julia/clones/*` if it's a git error)" exception=e
                             end
                             #end
 
