@@ -5,7 +5,7 @@
       enable = true;
       juliaVersions = [
         {
-          version = "1.13.4";
+          version = "1.13.5";
           default = true;
         }
     (lib.mkIf ( builtins.elem config.home.sessionVariables.HOSTNAME ["monash" "framework"] ) { version = "1.12.7"; })
